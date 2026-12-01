@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sec-toolkit — Free Client-Side Security Tools</title>
+  <meta name="description" content="100% client-side security tools: password strength auditor (k-anonymity HIBP check), JWT analyzer, phishing URL inspector, and hash generator. Nothing ever leaves your browser." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" id="icon-shield"></span>
+        sec-toolkit
+      </a>
+      <span class="badge">100% client-side · nothing leaves your browser</span>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <h1>Security tools that respect your <span class="accent">privacy</span>.</h1>
+      <p class="sub">
+        Four everyday security utilities — password auditing, JWT analysis, phishing URL
+        inspection, and hashing — running entirely in your browser. No accounts, no servers,
+        no data collection.
+      </p>
+    </section>
+
+    <nav class="tool-tabs" id="tabs" aria-label="Tools">
+      <button class="tab active" data-tool="password"><span class="tab-ic" id="icon-key"></span>Password Auditor</button>
+      <button class="tab" data-tool="jwt"><span class="tab-ic" id="icon-token"></span>JWT Analyzer</button>
+      <button class="tab" data-tool="url"><span class="tab-ic" id="icon-link"></span>URL Inspector</button>
+      <button class="tab" data-tool="hash"><span class="tab-ic" id="icon-hash"></span>Hash Generator</button>
+    </nav>
+
+    <!-- PASSWORD AUDITOR -->
+    <section class="tool-panel active" id="panel-password">
+      <div class="panel-head">
+        <h2>Password Auditor</h2>
+        <p>Entropy analysis, pattern detection, and a breach check against the
+          Have I Been Pwned database using k-anonymity — only the first 5 characters
+          of the SHA-1 hash are ever sent.</p>
+      </div>
+      <div class="field">
+        <label for="pw-input">Password to audit</label>
+        <input type="password" id="pw-input" autocomplete="off" placeholder="Type a password…" />
+        <button class="eye-btn" id="pw-toggle" aria-label="Show password"><span id="icon-eye"></span></button>
+      </div>
+      <div class="strength-row">
+        <div class="strength-bar"><div id="pw-bar"></div></div>
+        <span id="pw-label" class="strength-label">—</span>
+      </div>
+      <div class="metrics" id="pw-metrics"></div>
+      <ul class="findings" id="pw-findings"></ul>
+      <div id="pw-breach" class="breach-box"></div>
+      <p class="hint">Try: <button class="sample" data-pw="Tr0ub4dor&3">Tr0ub4dor&amp;3</button> ·
+        <button class="sample" data-pw="correct-horse-battery-staple">correct-horse-battery-staple</button> ·
+        <button class="sample" data-pw="Password123!">Password123!</button></p>
+    </section>
+
+    <!-- JWT ANALYZER -->
+    <section class="tool-panel" id="panel-jwt">
+      <div class="panel-head">
+        <h2>JWT Analyzer</h2>
+        <p>Decode any JSON Web Token, inspect its header and claims, and flag
+          common weaknesses: <code>alg: none</code>, missing expiry, weak algorithms,
+          and overly long lifetimes.</p>
+      </div>
+      <div class="field">
+        <label for="jwt-input">Paste a JWT</label>
+        <textarea id="jwt-input" rows="4" placeholder="eyJhbGciOi..."></textarea>
+      </div>
+      <div id="jwt-out" class="hidden"></div>
+      <p class="hint">Try the sample: <button class="sample" id="jwt-sample">load sample token</button></p>
+    </section>
+
+    <!-- URL INSPECTOR -->
+    <section class="tool-panel" id="panel-url">
+      <div class="panel-head">
+        <h2>URL Inspector</h2>
+        <p>Heuristic phishing checks: punycode/IDN homoglyphs, IP-address hosts,
+          suspicious TLDs, URL shorteners, credential injection, and more.
+          Nothing is fetched — the URL is only parsed locally.</p>
+      </div>
+      <div class="field">
+        <label for="url-input">URL to inspect</label>
+        <input type="text" id="url-input" placeholder="https://example.com" autocomplete="off" />
+      </div>
+      <div id="url-out" class="hidden"></div>
+      <p class="hint">Try: <button class="sample" data-url="http://paypa1-secure.tk/login?redirect=secure">phishing demo</button> ·
+        <button class="sample" data-url="https://github.com/AN-maz">legit URL</button></p>
+    </section>
+
+    <!-- HASH GENERATOR -->
+    <section class="tool-panel" id="panel-hash">
+      <div class="panel-head">
+        <h2>Hash Generator</h2>
+        <p>SHA-1, SHA-256, SHA-384 and SHA-512 via the browser's native Web Crypto API.</p>
+      </div>
+      <div class="field">
+        <label for="hash-input">Text to hash</label>
+        <textarea id="hash-input" rows="3" placeholder="hello world"></textarea>
+      </div>
+      <div id="hash-out" class="hidden"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Built by <a href="https://github.com/AN-maz" target="_blank" rel="noopener">Andrian Maulana (AN-maz)</a> ·
+        vanilla JS, zero dependencies, zero telemetry.</p>
+      <p><a href="https://github.com/AN-maz/sec-toolkit" target="_blank" rel="noopener">View source on GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="data/common-passwords.js"></script>
+  <script src="js/tools/password.js"></script>
+  <script src="js/tools/jwt.js"></script>
+  <script src="js/tools/url.js"></script>
+  <script src="js/tools/hash.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
